@@ -177,19 +177,11 @@ async def start(update: Update, context: CallbackContext):
     name = update.message.from_user.first_name
     await update.message.reply_text(
         f"ሰላም {name}! 👋\n\n"
-        "I convert Latin-typed Amharic into real Ethiopic ፊደል characters.\n\n"
-        "📝 *How to use:*\n"
-        "Just send me any text in Latin letters and I'll transliterate it.\n\n"
-        "Example:\n"
-        "`Selam, endet neh?`  →  ሰላም፣ እንደት ነህ?\n\n"
-        "Or use /convert followed by your text:\n"
-        "`/convert Ityopiya betam konjo nat`\n\n"
+        "I can convert english written amharic into real amharic characters\n\n"
         "📌 Commands:\n"
-        "/start — Show this message\n"
         "/convert — Transliterate text\n"
         "/examples — See example words\n"
         "/help — How to type Amharic in Latin\n"
-        "/dev — Contact developer",
         parse_mode="Markdown"
     )
 
@@ -199,8 +191,6 @@ async def help_command(update: Update, context: CallbackContext):
         "📖 *Typing Guide*\n\n"
         "Just type Amharic words using Latin letters:\n\n"
         "• `sh` → ሽ sound  (e.g. `sheger` → ሸገር)\n"
-        "• `ch` → ች sound  (e.g. `chigir` → ቺጊር)\n"
-        "• `ny` → ኝ sound  (e.g. `nyota` → ኞታ)\n"
         "• `ts` → ጽ sound\n\n"
         "*Vowels:*\n"
         "• `a` → ä (1st order, e.g. `la` = ላ)\n"
@@ -227,7 +217,7 @@ async def examples_command(update: Update, context: CallbackContext):
         ("yekatit",       ),
         ("Ayne",          ),
     ]
-    lines = ["🔤 *Quick Examples:*\n"]
+    lines = [" *Quick Examples:*\n"]
     for (latin,) in examples:
         eth = transliterate(latin)
         lines.append(f"`{latin}` → {eth}")
@@ -271,7 +261,7 @@ async def handle_message(update: Update, context: CallbackContext):
         )
     else:
         await update.message.reply_text(
-            "ℹ️ No Latin text found to convert. Send Latin-spelled Amharic words!"
+            "ℹ️ No englush text found to convert"
         )
 
 
